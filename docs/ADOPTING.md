@@ -673,7 +673,7 @@ Dropping `/session-start` alone, for example, passes.
 | Path | What to do |
 |------|------------|
 | `CLAUDE.md` | Fill tech stack, structure, key files, commands, conventions, hard constraints. **Keep under 200 lines.** Delete the template header. |
-| `AI_CONTEXT.md` | Decision log for your project. Keep the header and delete the sample session block. Required by `/session-start` and `CLAUDE.md`, which `@`-import it. |
+| `AI_CONTEXT.md` | Decision log for your project. Keep the header and delete the sample session block. Required by `CLAUDE.md`, which `@`-imports it. `/session-start` reads it. |
 | `README.md` | New repo: replace it with your own. Existing repo: keep yours and don't copy this one. |
 | `templates/PROJECT_SPEC.md` | Optional "why and what". |
 | `templates/ARCHITECTURE.md` | Optional "how". |

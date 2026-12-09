@@ -33,6 +33,18 @@ changed files update or merge as usual. A PATCH under
   several sessions can share one clone.
 
 ### Fixed
+- **`/session-start` attached `AI_CONTEXT.md` a second time.** Its `@AI_CONTEXT.md` line
+  repeated what `CLAUDE.md` already imports, about 11k extra tokens for a 40 KB log.
+  Past about 70 KB the attachment hits Claude Code's 25k token limit for reading a file,
+  and Claude gets a "not attached, too large" note that contradicts the full copy it
+  already has. The 1000 line archive cap
+  ([ADR-007](docs/adr/ADR-007-ai-context-archive-threshold-1000.md)) lets a dense log
+  get there. The import itself has no such limit: a 140 KB file loaded in full in a
+  test. The command now confirms the imported log is loaded by naming the date of its
+  newest block. It reads the newest block from the file only if the log isn't there.
+  If your `CLAUDE.md` doesn't import `AI_CONTEXT.md`, `/session-start` now reads its
+  newest block instead of the whole file. Add the import, or keep the `@AI_CONTEXT.md`
+  line in your adapted copy, if you want the whole log.
 - **Vendored files still named docs only the template has, as if they were local.**
   v0.3.0 fixed some of these and missed the rest. Comments now say "the template's
   `docs/…`" in `session-context.sh`, `block-dangerous.sh`, `clock.sh`, `audit-config.sh`,
