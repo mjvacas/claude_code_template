@@ -12,10 +12,12 @@ History before 0.1.0 is kept below in the original dated sections.
 
 ## [Unreleased]
 
-## [0.3.1] - 2026-11-25
+## [0.3.1] - 2026-12-29
 
-A docs patch from the first re-syncs to v0.3.0. Nothing to do when you re-sync. The
-changed files update or merge as usual. A PATCH under
+A patch from the first re-syncs to v0.3.0: docs fixes and one fix to `/session-start`.
+Nothing to do when you re-sync if your `CLAUDE.md` imports `AI_CONTEXT.md`. If it
+doesn't, read the `/session-start` entry under Fixed. The changed files update or merge
+as usual. A PATCH under
 [ADR-006](docs/adr/ADR-006-versioning-and-release-management.md).
 
 ### Changed
