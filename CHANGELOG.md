@@ -12,9 +12,47 @@ History before 0.1.0 is kept below in the original dated sections.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-29
+
+A patch from the first re-syncs to v0.3.0: docs fixes and one fix to `/session-start`.
+Nothing to do when you re-sync if your `CLAUDE.md` imports `AI_CONTEXT.md`. If it
+doesn't, read the `/session-start` entry under Fixed. The changed files update or merge
+as usual. A PATCH under
+[ADR-006](docs/adr/ADR-006-versioning-and-release-management.md).
+
 ### Changed
 - **Acknowledgements.** The README's Agent Baseline credit links *The Secure Software
   Factory* and names the three points from it that shaped the v0.3.0 defaults.
+- **Plugins whose MCP server starts `@latest`.** `docs/skill-security.md` covers the
+  official `playwright` plugin's case. Accept it and record that once, or pin it with
+  your own `.mcp.json` entry and turn the plugin off on that machine. Pinning renames
+  the server's tools on that machine only, so a hook or permission rule has to match
+  both names or it misses one without any error. Re-sync (`docs/ADOPTING.md` step 5)
+  doesn't ask again about a server recorded as accepted or pinned unless its launch
+  command changes.
+- **Re-sync without switching the template clone.** `docs/ADOPTING.md` step 1 can
+  extract the target into a folder outside both repos with `git archive` instead, so
+  several sessions can share one clone.
+
+### Fixed
+- **`/session-start` attached `AI_CONTEXT.md` a second time.** Its `@AI_CONTEXT.md` line
+  repeated what `CLAUDE.md` already imports, about 11k extra tokens for a 40 KB log.
+  Past about 70 KB the attachment hits Claude Code's 25k token limit for reading a file,
+  and Claude gets a "not attached, too large" note that contradicts the full copy it
+  already has. The 1000 line archive cap
+  ([ADR-007](docs/adr/ADR-007-ai-context-archive-threshold-1000.md)) lets a dense log
+  get there. The import itself has no such limit: a 140 KB file loaded in full in a
+  test. The command now confirms the imported log is loaded by naming the date of its
+  newest block. It reads the newest block from the file only if the log isn't there.
+  If your `CLAUDE.md` doesn't import `AI_CONTEXT.md`, `/session-start` now reads its
+  newest block instead of the whole file. Add the import, or keep the `@AI_CONTEXT.md`
+  line in your adapted copy, if you want the whole log.
+- **Vendored files still named docs only the template has, as if they were local.**
+  v0.3.0 fixed some of these and missed the rest. Comments now say "the template's
+  `docs/…`" in `session-context.sh`, `block-dangerous.sh`, `clock.sh`, `audit-config.sh`,
+  `check.yml`, `CODEOWNERS`, `.gitignore`, `.mcp.json.example` and
+  `settings.lockdown.json.example`. ADR-001 says it too. Re-sync updates them as usual.
+  `CODEOWNERS` and `.gitignore` are Adapt files, so it merges those.
 
 ## [0.3.0] - 2026-11-22
 
@@ -843,7 +881,8 @@ for going public is tagged `v0.1.0`. Entries below were previously under
 ### Changed
 - `SECURITY.md` `Scope` section: placeholder for adopters to customize. (#4)
 
-[unreleased]: https://github.com/mjvacas/claude_code_template/compare/v0.3.0...HEAD
+[unreleased]: https://github.com/mjvacas/claude_code_template/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/mjvacas/claude_code_template/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/mjvacas/claude_code_template/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/mjvacas/claude_code_template/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/mjvacas/claude_code_template/compare/v0.2.0...v0.2.1
